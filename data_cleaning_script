@@ -23,13 +23,16 @@ KEPT_CRIMES = [
     "FURTO DE VEÍCULO"
 ]
 
+# Official source labels are retained for matching; exported values use English.
+CRIME_LABELS_EN = {'HOMICÍDIO DOLOSO': 'Intentional homicide', 'TENTATIVA DE HOMICÍDIO': 'Attempted homicide', 'LESÃO CORPORAL SEGUIDA DE MORTE': 'Bodily injury resulting in death', 'LESÃO CORPORAL DOLOSA': 'Intentional bodily injury', 'LATROCÍNIO': 'Robbery resulting in death', 'ESTUPRO': 'Rape', 'ESTUPRO DE VULNERÁVEL': 'Rape of a vulnerable person', 'ROUBO - OUTROS': 'Other robbery', 'ROUBO DE VEÍCULO': 'Vehicle robbery', 'ROUBO A BANCO': 'Bank robbery', 'ROUBO DE CARGA': 'Cargo robbery', 'FURTO - OUTROS': 'Other theft', 'FURTO DE VEÍCULO': 'Vehicle theft'}
+
 # Month mapping & ordering (Handles variations like "MARCO" without cedilla)
 MONTHS_MAP = {
-    "JANEIRO": "Jan", "FEVEREIRO": "Fev", "MARÇO": "Mar", "MARCO": "Mar",
-    "ABRIL": "Abr", "MAIO": "Mai", "JUNHO": "Jun", "JULHO": "Jul",
-    "AGOSTO": "Ago", "SETEMBRO": "Set", "OUTUBRO": "Out", "NOVEMBRO": "Nov", "DEZEMBRO": "Dez"
+    "JANEIRO": "Jan", "FEVEREIRO": "Feb", "MARÇO": "Mar", "MARCO": "Mar",
+    "ABRIL": "Apr", "MAIO": "May", "JUNHO": "Jun", "JULHO": "Jul",
+    "AGOSTO": "Aug", "SETEMBRO": "Sep", "OUTUBRO": "Oct", "NOVEMBRO": "Nov", "DEZEMBRO": "Dec"
 }
-MONTH_ORDER = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
+MONTH_ORDER = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 def clean_crime_name(name: str) -> str:
     """Standardizes crime names by converting to uppercase and removing parenthesis content."""
@@ -100,6 +103,8 @@ for file in files:
 
     # Filter for target crime list
     df_long = df_long[df_long["Crime Nature"].isin(KEPT_CRIMES)].copy()
+
+    df_long["Crime Nature"] = df_long["Crime Nature"].map(CRIME_LABELS_EN)
 
     # Standardize months
     df_long["Month"] = df_long["Month"].apply(abbreviate_month)

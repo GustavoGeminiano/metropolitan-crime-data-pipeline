@@ -44,6 +44,9 @@ COLUMN_MAPPING: Dict[str, str] = {
     "LONGITUDE": "longitude"
 }
 
+# Preserve official source labels while exporting English crime categories.
+CRIME_LABELS_EN = {'HOMICÍDIO DOLOSO': 'Intentional homicide', 'TENTATIVA DE HOMICÍDIO': 'Attempted homicide', 'LESÃO CORPORAL SEGUIDA DE MORTE': 'Bodily injury resulting in death', 'LESÃO CORPORAL DOLOSA': 'Intentional bodily injury', 'LATROCÍNIO': 'Robbery resulting in death', 'ESTUPRO': 'Rape', 'ESTUPRO DE VULNERÁVEL': 'Rape of a vulnerable person', 'ROUBO - OUTROS': 'Other robbery', 'ROUBO DE VEÍCULO': 'Vehicle robbery', 'ROUBO A BANCO': 'Bank robbery', 'ROUBO DE CARGA': 'Cargo robbery', 'FURTO - OUTROS': 'Other theft', 'FURTO DE VEÍCULO': 'Vehicle theft'}
+
 # Filtering criteria. Leave empty list to disable a filter (e.g., "year": [])
 FILTERS: Dict[str, List] = {
     "year": [2022, 2023, 2024, 2025],
@@ -174,6 +177,8 @@ def aggregate_data(df: pd.DataFrame) -> pd.DataFrame:
 
     aggregated_df = df.groupby(GROUPING_COLUMNS, observed=False).size().to_frame('Quantity').reset_index()
     
+    aggregated_df["crime_nature"] = aggregated_df["crime_nature"].replace(CRIME_LABELS_EN)
+
     print("Aggregation completed.")
     return aggregated_df
 
